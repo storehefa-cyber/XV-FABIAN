@@ -60,6 +60,42 @@
       background-size: 4px 4px;
     }
 
+    /* Flores oscuras decorativas en tonalidades marrón */
+    .floral-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floral-motif {
+      position: absolute;
+      opacity: 0.22;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+    }
+
+    .floral-motif--top-left {
+      top: -28px;
+      left: -34px;
+      width: 240px;
+      transform: rotate(-14deg);
+    }
+
+    .floral-motif--mid-right {
+      top: 38%;
+      right: -46px;
+      width: 250px;
+      transform: rotate(22deg) scaleX(-1);
+    }
+
+    .floral-motif--bottom-left {
+      bottom: 2%;
+      left: -32px;
+      width: 220px;
+      transform: rotate(12deg);
+    }
+
     .disco-halo {
       position: fixed;
       width: 290px;
@@ -326,6 +362,41 @@
       box-shadow: 0 0 10px var(--accent-gold);
     }
 
+    /* Bolas de discoteca reutilizables */
+    .disco-ball {
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.24) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0 2px, transparent 2px 7px),
+        radial-gradient(circle at 30% 25%, #fff2d6, #c97b3e 54%, #3c1b0d 100%);
+      border: 1px solid rgba(255, 236, 204, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      animation: spinSlow 16s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .disco-ball--lg {
+      width: 98px;
+      height: 98px;
+    }
+
+    .disco-ball--md {
+      width: 54px;
+      height: 54px;
+      animation-duration: 12s;
+    }
+
+    .disco-ball--sm {
+      width: 34px;
+      height: 34px;
+      animation-duration: 9s;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     /* Hero Collage Fiestero */
     .hero-collage {
       display: grid;
@@ -345,6 +416,7 @@
       border-radius: 24px;
       padding: 30px 26px;
       background:
+        radial-gradient(circle at 92% 14%, rgba(224, 176, 104, 0.14), transparent 36%),
         linear-gradient(155deg, rgba(49, 30, 20, 0.96) 0%, rgba(25, 15, 9, 0.98) 100%);
       border: 1px solid var(--border-line);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
@@ -352,6 +424,15 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+    }
+
+    .hero-card-flower {
+      position: absolute;
+      right: -18px;
+      bottom: -24px;
+      width: 175px;
+      opacity: 0.25;
+      pointer-events: none;
     }
 
     .sticker-pill {
@@ -379,6 +460,8 @@
       color: var(--ink-cream);
       text-transform: uppercase;
       margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-title em {
@@ -396,6 +479,8 @@
       font-size: 1rem;
       line-height: 1.55;
       max-width: 52ch;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-side-poster {
@@ -413,23 +498,11 @@
       overflow: hidden;
     }
 
-    .disco-sphere {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      align-self: flex-end;
-      background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.22) 0 2px, transparent 2px 8px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 8px),
-        radial-gradient(circle at 30% 25%, #fff2d6, #c97b3e 55%, #472110 100%);
-      border: 1px solid rgba(255, 236, 204, 0.45);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      animation: spinSlow 18s linear infinite;
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .disco-cluster {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
     }
 
     .poster-quote {
@@ -454,14 +527,14 @@
       white-space: nowrap;
       border-top: 1px solid var(--border-line);
       border-bottom: 1px solid var(--border-line);
-      background: rgba(29, 18, 12, 0.85);
+      background: rgba(29, 18, 12, 0.88);
       padding: 10px 0;
       margin-bottom: 32px;
     }
 
     .marquee-track {
       display: inline-block;
-      animation: marqueeScroll 24s linear infinite;
+      animation: marqueeScroll 22s linear infinite;
       font-family: 'Syne', sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
@@ -483,10 +556,16 @@
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .section-title {
@@ -519,10 +598,26 @@
     }
 
     .info-card {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(155deg, var(--card-elevated) 0%, #1d110b 100%);
       border: 1px solid var(--border-line);
       border-radius: 18px;
       padding: 20px 18px;
+    }
+
+    .info-card::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.3) 0 2px, transparent 2px 5px),
+        radial-gradient(circle at 30% 30%, #fff0cf, #c97b3e 65%, #3d1c0d 100%);
+      opacity: 0.7;
     }
 
     .info-tag {
@@ -564,6 +659,8 @@
     }
 
     .rule-card {
+      position: relative;
+      overflow: hidden;
       background: var(--card-surface);
       border: 1px solid var(--border-strong);
       border-left: 4px solid var(--accent-caramel);
@@ -607,23 +704,39 @@
       color: var(--ink-sand);
     }
 
-    /* Apartado aparte para regalos (no es una pauta obligatoria) */
+    /* Apartado aparte para regalos */
     .gifts-box {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(145deg, rgba(44, 26, 17, 0.95) 0%, rgba(24, 14, 9, 0.98) 100%);
       border: 1px solid var(--border-line);
       border-radius: 22px;
       padding: 22px 22px;
     }
 
+    .gifts-flower {
+      position: absolute;
+      right: -12px;
+      bottom: -18px;
+      width: 145px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
     .gifts-box p {
+      position: relative;
+      z-index: 1;
       color: var(--ink-sand);
       font-size: 0.95rem;
       line-height: 1.58;
       margin-top: 6px;
+      max-width: 66ch;
     }
 
     /* Panel de confirmación con múltiples opciones */
     .rsvp-panel {
+      position: relative;
+      overflow: hidden;
       background:
         radial-gradient(circle at 90% 15%, rgba(201, 123, 62, 0.2), transparent 45%),
         linear-gradient(160deg, #29180f 0%, #170d08 100%);
@@ -631,6 +744,13 @@
       border-radius: 24px;
       padding: 26px 22px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .rsvp-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .rsvp-number-row {
@@ -760,9 +880,9 @@
       transition: height 0.2s ease;
     }
 
-    .audio-fab.is-playing .eq-bars i:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite; }
-    .audio-fab.is-playing .eq-bars i:nth-child(2) { animation: eqBounce 0.5s ease-in-out infinite 0.15s; }
-    .audio-fab.is-playing .eq-bars i:nth-child(3) { animation: eqBounce 0.75s ease-in-out infinite 0.25s; }
+    .audio-fab.is-playing .eq-bars i:nth-child(1) { animation: eqBounce 0.45s ease-in-out infinite; }
+    .audio-fab.is-playing .eq-bars i:nth-child(2) { animation: eqBounce 0.36s ease-in-out infinite 0.12s; }
+    .audio-fab.is-playing .eq-bars i:nth-child(3) { animation: eqBounce 0.52s ease-in-out infinite 0.2s; }
 
     .audio-fab:not(.is-playing) .eq-bars i {
       height: 4px;
@@ -778,6 +898,39 @@
 <body>
   <div class="disco-halo disco-halo--one" aria-hidden="true"></div>
   <div class="disco-halo disco-halo--two" aria-hidden="true"></div>
+
+  <!-- FLORES OSCURAS EN TONOS MARRÓN (FLOR DE LA JUVENTUD) -->
+  <div class="floral-backdrop" aria-hidden="true">
+    <svg class="floral-motif floral-motif--top-left" viewBox="0 0 220 220" fill="none">
+      <circle cx="105" cy="105" r="24" fill="#3a1d0f" stroke="#7a421f" stroke-width="2" />
+      <ellipse cx="105" cy="56" rx="22" ry="34" fill="#29140a" stroke="#6b3819" stroke-width="1.8" />
+      <ellipse cx="105" cy="154" rx="22" ry="34" fill="#29140a" stroke="#6b3819" stroke-width="1.8" />
+      <ellipse cx="56" cy="105" rx="34" ry="22" fill="#32180c" stroke="#7a421f" stroke-width="1.8" />
+      <ellipse cx="154" cy="105" rx="34" ry="22" fill="#32180c" stroke="#7a421f" stroke-width="1.8" />
+      <ellipse cx="70" cy="70" rx="28" ry="18" transform="rotate(-45 70 70)" fill="#241108" stroke="#5e3015" stroke-width="1.5" />
+      <ellipse cx="140" cy="140" rx="28" ry="18" transform="rotate(-45 140 140)" fill="#241108" stroke="#5e3015" stroke-width="1.5" />
+      <path d="M105 129 C96 168, 72 192, 42 208" stroke="#5a2e14" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="74" cy="176" rx="20" ry="10" transform="rotate(-28 74 176)" fill="#231108" stroke="#5a2e14" stroke-width="1.5" />
+    </svg>
+
+    <svg class="floral-motif floral-motif--mid-right" viewBox="0 0 220 220" fill="none">
+      <circle cx="110" cy="110" r="22" fill="#381b0e" stroke="#78401e" stroke-width="2" />
+      <ellipse cx="110" cy="62" rx="20" ry="32" fill="#261209" stroke="#683618" stroke-width="1.8" />
+      <ellipse cx="110" cy="158" rx="20" ry="32" fill="#261209" stroke="#683618" stroke-width="1.8" />
+      <ellipse cx="62" cy="110" rx="32" ry="20" fill="#2f160b" stroke="#78401e" stroke-width="1.8" />
+      <ellipse cx="158" cy="110" rx="32" ry="20" fill="#2f160b" stroke="#78401e" stroke-width="1.8" />
+      <path d="M110 132 C115 168, 138 192, 174 206" stroke="#562b12" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="142" cy="174" rx="19" ry="9.5" transform="rotate(26 142 174)" fill="#210f07" stroke="#562b12" stroke-width="1.5" />
+    </svg>
+
+    <svg class="floral-motif floral-motif--bottom-left" viewBox="0 0 220 220" fill="none">
+      <circle cx="100" cy="100" r="20" fill="#35190d" stroke="#723c1c" stroke-width="1.8" />
+      <ellipse cx="100" cy="56" rx="18" ry="28" fill="#231008" stroke="#623216" stroke-width="1.6" />
+      <ellipse cx="100" cy="144" rx="18" ry="28" fill="#231008" stroke="#623216" stroke-width="1.6" />
+      <ellipse cx="56" cy="100" rx="28" ry="18" fill="#2c150a" stroke="#723c1c" stroke-width="1.6" />
+      <ellipse cx="144" cy="100" rx="28" ry="18" fill="#2c150a" stroke="#723c1c" stroke-width="1.6" />
+    </svg>
+  </div>
 
   <!-- ================= PORTADA CON SOBRE ================= -->
   <section id="envelope-gate" aria-label="Entrada de la invitación">
@@ -817,12 +970,24 @@
         <span class="sticker-pill">Noche de descontrol bonito</span>
         <h1 class="hero-title">Hecmary<br /><em>cumple 21</em></h1>
         <p class="hero-sub">
-          Nada de etiqueta rígida ni poses acartonadas. Luces cálidas, marrones profundos, buena música y una noche larga para disfrutar desde el arranque hasta el domingo.
+          Nada de etiqueta rígida ni poses acartonadas. Luces cálidas, marrones profundos, bolitas disco, flores oscuras, buena música y una noche larga para disfrutar desde el arranque hasta el domingo.
         </p>
+
+        <svg class="hero-card-flower" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <circle cx="92" cy="88" r="18" fill="#3a1c0e" stroke="#854822" stroke-width="1.8" />
+          <ellipse cx="92" cy="48" rx="16" ry="26" fill="#271209" stroke="#723c1c" stroke-width="1.6" />
+          <ellipse cx="92" cy="128" rx="16" ry="26" fill="#271209" stroke="#723c1c" stroke-width="1.6" />
+          <ellipse cx="52" cy="88" rx="26" ry="16" fill="#30170b" stroke="#854822" stroke-width="1.6" />
+          <ellipse cx="132" cy="88" rx="26" ry="16" fill="#30170b" stroke="#854822" stroke-width="1.6" />
+        </svg>
       </div>
 
       <aside class="hero-side-poster">
-        <div class="disco-sphere" aria-hidden="true"></div>
+        <div class="disco-cluster" aria-hidden="true">
+          <div class="disco-ball disco-ball--sm"></div>
+          <div class="disco-ball disco-ball--md"></div>
+          <div class="disco-ball disco-ball--lg"></div>
+        </div>
         <p class="poster-quote">“Veintiuno en modo fiesta, con ritmo propio y cero pose.”</p>
         <p class="poster-note">
           Sin código de vestimenta: ven como te sientas con más actitud y comodidad para bailar toda la noche.
@@ -840,7 +1005,10 @@
     <!-- SECCIÓN APARTE: FECHA, HORA Y LUGAR -->
     <section class="section-block" aria-labelledby="schedule-heading">
       <div class="section-head">
-        <h2 class="section-title" id="schedule-heading">Fecha, hora y lugar</h2>
+        <div class="section-head-left">
+          <h2 class="section-title" id="schedule-heading">Fecha, hora y lugar</h2>
+          <div class="disco-ball disco-ball--sm" aria-hidden="true"></div>
+        </div>
         <span class="section-kicker">Coordenadas de la noche</span>
       </div>
 
@@ -868,7 +1036,10 @@
     <!-- SECCIÓN DE PAUTAS -->
     <section class="section-block" aria-labelledby="rules-heading">
       <div class="section-head">
-        <h2 class="section-title" id="rules-heading">Pautas de la fiesta</h2>
+        <div class="section-head-left">
+          <h2 class="section-title" id="rules-heading">Pautas de la fiesta</h2>
+          <div class="disco-ball disco-ball--sm" aria-hidden="true"></div>
+        </div>
         <span class="section-kicker">Lo que mueve la noche</span>
       </div>
 
@@ -912,12 +1083,26 @@
       <p>
         No es obligatorio ni se pide dinero. Si deseas llevar algún detalle o regalo, será recibido con mucho cariño; lo más importante es que vengas a disfrutar.
       </p>
+
+      <svg class="gifts-flower" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <circle cx="92" cy="88" r="18" fill="#3a1c0e" stroke="#854822" stroke-width="1.8" />
+        <ellipse cx="92" cy="48" rx="16" ry="26" fill="#271209" stroke="#723c1c" stroke-width="1.6" />
+        <ellipse cx="92" cy="128" rx="16" ry="26" fill="#271209" stroke="#723c1c" stroke-width="1.6" />
+        <ellipse cx="52" cy="88" rx="26" ry="16" fill="#30170b" stroke="#854822" stroke-width="1.6" />
+        <ellipse cx="132" cy="88" rx="26" ry="16" fill="#30170b" stroke="#854822" stroke-width="1.6" />
+      </svg>
     </section>
 
     <!-- CONFIRMACIÓN CON MÚLTIPLES OPCIONES -->
     <section class="rsvp-panel" aria-labelledby="rsvp-heading">
-      <span class="section-kicker">Confirmación</span>
-      <h2 class="section-title" id="rsvp-heading">Avisa que vas</h2>
+      <div class="rsvp-header-row">
+        <div>
+          <span class="section-kicker">Confirmación</span>
+          <h2 class="section-title" id="rsvp-heading">Avisa que vas</h2>
+        </div>
+        <div class="disco-ball disco-ball--md" aria-hidden="true"></div>
+      </div>
+
       <p class="info-sub">Elige la opción que te quede más cómoda para confirmar tu asistencia por WhatsApp:</p>
 
       <div class="rsvp-number-row">
@@ -954,7 +1139,7 @@
     </section>
   </main>
 
-  <!-- BOTÓN DE MÚSICA (RITMO MOVIDO CON WEBAUDIO) -->
+  <!-- BOTÓN DE MÚSICA (RITMO DISCOTEQUERO MOVIDO CON WEBAUDIO) -->
   <button type="button" class="audio-fab" id="audio-toggle-btn" aria-pressed="false" aria-label="Activar o pausar música de la fiesta">
     <span class="eq-bars" aria-hidden="true">
       <i></i>
@@ -985,42 +1170,97 @@
       let stepTimer = null;
       let stepIndex = 0;
 
-      const bassNotes = [110, 110, 130.81, 146.83, 164.81, 146.83, 130.81, 98];
+      // Ritmo discotequero rápido y bailable (124 BPM aprox -> semicorchea/corchea rápida)
+      const bassPattern = [110, 220, 130.81, 220, 146.83, 220, 164.81, 146.83];
+      const leadPattern = [440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 392.0];
 
-      function playGrooveStep() {
+      function triggerHihat(now, accented) {
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.045);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(6800, now);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(accented ? 0.065 : 0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+      }
+
+      function playDiscoStep() {
         if (!audioCtx || !isPlaying) return;
         const now = audioCtx.currentTime;
-        const freq = bassNotes[stepIndex % bassNotes.length];
+        const bassFreq = bassPattern[stepIndex % bassPattern.length];
+        const leadFreq = leadPattern[stepIndex % leadPattern.length];
 
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
+        // Bajo discotequero marcado
+        const bassOsc = audioCtx.createOscillator();
+        const bassGain = audioCtx.createGain();
+        bassOsc.type = 'sawtooth';
+        bassOsc.frequency.setValueAtTime(bassFreq, now);
 
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        const bassFilter = audioCtx.createBiquadFilter();
+        bassFilter.type = 'lowpass';
+        bassFilter.frequency.setValueAtTime(520, now);
 
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.3);
+        bassGain.gain.setValueAtTime(0.001, now);
+        bassGain.gain.linearRampToValueAtTime(0.095, now + 0.015);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
 
+        bassOsc.connect(bassFilter);
+        bassFilter.connect(bassGain);
+        bassGain.connect(audioCtx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.19);
+
+        // Synth disco punzante
+        if (leadFreq > 0) {
+          const leadOsc = audioCtx.createOscillator();
+          const leadGain = audioCtx.createGain();
+          leadOsc.type = 'triangle';
+          leadOsc.frequency.setValueAtTime(leadFreq, now);
+
+          leadGain.gain.setValueAtTime(0.001, now);
+          leadGain.gain.linearRampToValueAtTime(0.055, now + 0.012);
+          leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+          leadOsc.connect(leadGain);
+          leadGain.connect(audioCtx.destination);
+          leadOsc.start(now);
+          leadOsc.stop(now + 0.16);
+        }
+
+        // Four-on-the-floor kick en tiempos pares
         if (stepIndex % 2 === 0) {
           const kickOsc = audioCtx.createOscillator();
           const kickGain = audioCtx.createGain();
           kickOsc.type = 'sine';
-          kickOsc.frequency.setValueAtTime(125, now);
-          kickOsc.frequency.exponentialRampToValueAtTime(46, now + 0.14);
+          kickOsc.frequency.setValueAtTime(140, now);
+          kickOsc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
 
-          kickGain.gain.setValueAtTime(0.16, now);
-          kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          kickGain.gain.setValueAtTime(0.18, now);
+          kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
 
           kickOsc.connect(kickGain);
           kickGain.connect(audioCtx.destination);
           kickOsc.start(now);
-          kickOsc.stop(now + 0.17);
+          kickOsc.stop(now + 0.14);
         }
+
+        // Hi-hat en contratiempo / cada paso
+        triggerHihat(now, stepIndex % 2 === 1);
 
         stepIndex += 1;
       }
@@ -1038,8 +1278,8 @@
 
         isPlaying = true;
         clearInterval(stepTimer);
-        playGrooveStep();
-        stepTimer = setInterval(playGrooveStep, 260);
+        playDiscoStep();
+        stepTimer = setInterval(playDiscoStep, 220);
 
         audioToggleBtn.classList.add('is-playing');
         audioToggleBtn.setAttribute('aria-pressed', 'true');
