@@ -61,7 +61,6 @@
       background-size: 4px 4px;
     }
 
-    /* Resplandores cálidos juveniles */
     .party-glow {
       position: fixed;
       width: 320px;
@@ -70,7 +69,7 @@
       filter: blur(90px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.36;
+      opacity: 0.34;
       animation: pulseGlow 8s ease-in-out infinite alternate;
     }
 
@@ -88,11 +87,11 @@
     }
 
     @keyframes pulseGlow {
-      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-      100% { transform: translate(24px, 18px) scale(1.16); opacity: 0.45; }
+      0% { transform: translate(0, 0) scale(1); opacity: 0.28; }
+      100% { transform: translate(24px, 18px) scale(1.15); opacity: 0.42; }
     }
 
-    /* Flores oscuras detalladas en tonos marrón y destellos cálidos */
+    /* Flores marrones oscuras en la escena */
     .floral-layer {
       position: fixed;
       inset: 0;
@@ -110,32 +109,32 @@
     .flower-art--tl {
       top: -18px;
       left: -24px;
-      width: 250px;
+      width: 245px;
       transform: rotate(-10deg);
     }
 
     .flower-art--tr {
       top: 14%;
       right: -34px;
-      width: 230px;
+      width: 225px;
       transform: rotate(16deg) scaleX(-1);
     }
 
     .flower-art--bl {
       bottom: 2%;
       left: -22px;
-      width: 245px;
+      width: 240px;
       transform: rotate(8deg);
     }
 
     .flower-art--br {
       bottom: 18%;
       right: -28px;
-      width: 210px;
+      width: 205px;
       transform: rotate(-18deg) scaleX(-1);
     }
 
-    /* Bolas de discoteca doradas brillantes */
+    /* Bolas de discoteca doradas brillantes para el interior */
     .gold-disco-ball {
       position: relative;
       border-radius: 50%;
@@ -186,19 +185,19 @@
     }
 
     .gold-disco-ball--lg {
-      width: 92px;
-      height: 92px;
+      width: 90px;
+      height: 90px;
     }
 
     .gold-disco-ball--md {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       animation-duration: 7.5s;
     }
 
     .gold-disco-ball--sm {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       animation-duration: 6s;
     }
 
@@ -208,7 +207,7 @@
       100% { transform: rotate(360deg) scale(1); filter: brightness(1); }
     }
 
-    /* ================= SOBRE DE ENTRADA CON BOTÓN ADENTRO ================= */
+    /* ================= SOBRE DE ENTRADA SIMPLE ================= */
     #envelope-gate {
       position: fixed;
       inset: 0;
@@ -219,7 +218,7 @@
       justify-content: center;
       padding: 20px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(245, 198, 107, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 40%, rgba(245, 198, 107, 0.14), transparent 55%),
         rgba(14, 9, 5, 0.95);
       backdrop-filter: blur(8px);
       transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
@@ -232,30 +231,10 @@
       pointer-events: none;
     }
 
-    .gate-top-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .gate-tag {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent-gold-bright);
-      border: 1px solid var(--border-line);
-      background: rgba(48, 28, 16, 0.85);
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
     .envelope-stage {
       position: relative;
-      width: min(390px, 92vw);
-      height: 270px;
+      width: min(385px, 92vw);
+      height: 255px;
       perspective: 1100px;
     }
 
@@ -264,17 +243,16 @@
       width: 100%;
       height: 100%;
       border-radius: 22px;
-      background: linear-gradient(150deg, #422515 0%, #26150c 58%, #180d07 100%);
-      border: 1.5px solid rgba(245, 198, 107, 0.55);
+      background: linear-gradient(150deg, #3f2314 0%, #24140b 60%, #170c06 100%);
+      border: 1.5px solid rgba(245, 198, 107, 0.5);
       box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.8),
-        0 0 28px rgba(245, 198, 107, 0.16),
-        inset 0 1px 0 rgba(255, 240, 210, 0.28);
+        0 26px 60px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 240, 210, 0.24);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       padding: 20px 18px 22px;
       transition: transform 0.35s ease;
     }
@@ -295,14 +273,14 @@
 
     .envelope-flap-left {
       left: 0;
-      border-width: 135px 0 135px 195px;
-      border-color: transparent transparent transparent rgba(62, 36, 20, 0.85);
+      border-width: 128px 0 127px 192px;
+      border-color: transparent transparent transparent rgba(60, 35, 19, 0.85);
     }
 
     .envelope-flap-right {
       right: 0;
-      border-width: 135px 195px 135px 0;
-      border-color: transparent rgba(46, 26, 15, 0.9) transparent transparent;
+      border-width: 128px 192px 127px 0;
+      border-color: transparent rgba(44, 25, 14, 0.9) transparent transparent;
     }
 
     .envelope-top-flap {
@@ -310,10 +288,10 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 122px;
-      background: linear-gradient(170deg, #54301b 0%, #2d190e 100%);
+      height: 116px;
+      background: linear-gradient(170deg, #502d19 0%, #2b180d 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(245, 198, 107, 0.4);
+      border-bottom: 1px solid rgba(245, 198, 107, 0.36);
       transform-origin: top center;
       transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 2;
@@ -332,13 +310,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      gap: 14px;
-    }
-
-    .wax-seal-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     .wax-badge {
@@ -347,7 +319,7 @@
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #fff0bd, #e5a84b 62%, #6e3610 100%);
       border: 2px solid rgba(255, 245, 224, 0.75);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), 0 0 16px rgba(245, 198, 107, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -393,8 +365,13 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(217, 130, 59, 0.45), 0 0 18px rgba(245, 198, 107, 0.3);
+      box-shadow: 0 10px 26px rgba(217, 130, 59, 0.42);
       transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .inside-envelope-btn .btn-name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .inside-envelope-btn:hover {
@@ -429,7 +406,7 @@
       border-radius: 14px;
       background: rgba(42, 24, 15, 0.9);
       border: 1px solid var(--border-line);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       font-size: 0.78rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -451,6 +428,108 @@
       border-radius: 50%;
       background: var(--accent-gold);
       box-shadow: 0 0 12px var(--accent-gold-bright);
+    }
+
+    /* Aviso llamativo para no perderse la fiesta */
+    .cant-miss-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(115deg, rgba(168, 76, 28, 0.92) 0%, rgba(74, 34, 14, 0.96) 60%, rgba(42, 21, 11, 0.98) 100%);
+      border: 1.5px solid var(--accent-gold-bright);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 198, 107, 0.22);
+    }
+
+    .cant-miss-badge {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #180d07;
+      background: var(--accent-gold-bright);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cant-miss-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-cream);
+      line-height: 1.15;
+    }
+
+    .cant-miss-copy {
+      font-size: 0.94rem;
+      color: var(--ink-sand);
+      margin-top: 4px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-card {
+      background: linear-gradient(155deg, rgba(48, 28, 17, 0.95) 0%, rgba(22, 13, 8, 0.98) 100%);
+      border: 1.5px solid var(--border-line);
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .countdown-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .time-box {
+      background: rgba(15, 9, 6, 0.82);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .time-num {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.55rem, 4.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--accent-gold-bright);
+      line-height: 1.05;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
     }
 
     /* Hero Collage Juvenil y Vivo */
@@ -936,9 +1015,9 @@
       transition: height 0.2s ease;
     }
 
-    .audio-fab.is-playing .eq-bars i:nth-child(1) { animation: eqBounce 0.42s ease-in-out infinite; }
-    .audio-fab.is-playing .eq-bars i:nth-child(2) { animation: eqBounce 0.34s ease-in-out infinite 0.11s; }
-    .audio-fab.is-playing .eq-bars i:nth-child(3) { animation: eqBounce 0.48s ease-in-out infinite 0.19s; }
+    .audio-fab.is-playing .eq-bars i:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite; }
+    .audio-fab.is-playing .eq-bars i:nth-child(2) { animation: eqBounce 0.42s ease-in-out infinite 0.12s; }
+    .audio-fab.is-playing .eq-bars i:nth-child(3) { animation: eqBounce 0.64s ease-in-out infinite 0.2s; }
 
     .audio-fab:not(.is-playing) .eq-bars i {
       height: 4px;
@@ -955,11 +1034,10 @@
   <div class="party-glow party-glow--one" aria-hidden="true"></div>
   <div class="party-glow party-glow--two" aria-hidden="true"></div>
 
-  <!-- FLORES OSCURAS DETALLADAS EN TONOS MARRÓN Y DETALLES CÁLIDOS -->
+  <!-- FLORES MARRONES OSCURAS -->
   <div class="floral-layer" aria-hidden="true">
     <svg class="flower-art flower-art--tl" viewBox="0 0 240 240" fill="none">
       <path d="M112 128 C98 168, 70 198, 32 222" stroke="#7a421e" stroke-width="4" stroke-linecap="round" />
-      <path d="M84 166 C60 156, 40 160, 24 172" stroke="#693617" stroke-width="2.5" stroke-linecap="round" />
       <ellipse cx="52" cy="166" rx="22" ry="10" transform="rotate(-24 52 166)" fill="#2d150a" stroke="#965428" stroke-width="1.8" />
       <ellipse cx="86" cy="192" rx="24" ry="11" transform="rotate(32 86 192)" fill="#261108" stroke="#854822" stroke-width="1.8" />
       <ellipse cx="112" cy="60" rx="24" ry="40" fill="#2e150a" stroke="#a65f2e" stroke-width="2" />
@@ -1004,14 +1082,8 @@
     </svg>
   </div>
 
-  <!-- ================= SOBRE DE ENTRADA CON BOTÓN ADENTRO ================= -->
+  <!-- ================= SOBRE DE ENTRADA SIMPLE ================= -->
   <section id="envelope-gate" aria-label="Entrada de la invitación">
-    <div class="gate-top-row">
-      <div class="gold-disco-ball gold-disco-ball--sm" aria-hidden="true"></div>
-      <div class="gate-tag">21st Birthday Edition</div>
-      <div class="gold-disco-ball gold-disco-ball--sm" aria-hidden="true"></div>
-    </div>
-
     <div class="envelope-stage" id="envelope-stage">
       <div class="envelope-body">
         <div class="envelope-flap-left"></div>
@@ -1019,17 +1091,13 @@
         <div class="envelope-top-flap"></div>
 
         <div class="envelope-inner-content">
-          <div class="wax-seal-row">
-            <div class="gold-disco-ball gold-disco-ball--md" aria-hidden="true"></div>
-            <div class="wax-badge">
-              <span class="num">21</span>
-              <span class="sub">Hecmary</span>
-            </div>
-            <div class="gold-disco-ball gold-disco-ball--md" aria-hidden="true"></div>
+          <div class="wax-badge">
+            <span class="num">21</span>
+            <span class="sub">Hecmary</span>
           </div>
 
           <button type="button" class="inside-envelope-btn" id="open-party-btn">
-            You're invited to Hecmary's 21st birthday party
+            You're invited to <span class="btn-name">Hecmary</span>'s 21st birthday party
           </button>
         </div>
       </div>
@@ -1043,12 +1111,48 @@
       <span>Sábado 10 de abril, 2027 · 10:00 PM</span>
     </header>
 
+    <!-- AVISO LLAMATIVO PARA NO PERDERSE LA FIESTA -->
+    <section class="cant-miss-banner" aria-label="Aviso de la fiesta">
+      <div>
+        <span class="cant-miss-badge">Aviso importante</span>
+        <h2 class="cant-miss-title">¡No te puedes perder esta fiesta!</h2>
+        <p class="cant-miss-copy">Una noche larga desde el sábado 10 de abril a las 10:00 PM hasta el domingo 11. ¡Aparta la fecha y ven a celebrar los 21 de Hecmary!</p>
+      </div>
+      <div class="gold-disco-ball gold-disco-ball--md" aria-hidden="true"></div>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="countdown-card" aria-labelledby="countdown-heading">
+      <div class="countdown-top">
+        <h2 class="section-title" id="countdown-heading" style="font-size:1.12rem;">Cuenta regresiva</h2>
+        <span class="section-kicker" id="countdown-status">10 de abril de 2027 · 10:00 PM</span>
+      </div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-num" id="cd-days">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-hours">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-mins">00</span>
+          <span class="time-label">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-secs">00</span>
+          <span class="time-label">Segundos</span>
+        </div>
+      </div>
+    </section>
+
     <section class="hero-collage">
       <div class="hero-main-card">
         <span class="sticker-pill">La flor de los 21</span>
         <h1 class="hero-title">Hecmary<br /><em>cumple 21</em></h1>
         <p class="hero-sub">
-          Veintiún años en su mejor momento: luces doradas, marrones intensos, flores oscuras, ritmo bien discotequero y una noche encendida desde las 10:00 PM hasta el domingo.
+          Veintiún años en su mejor momento: luces doradas, marrones intensos, pulso nocturno y una noche encendida desde las 10:00 PM hasta el domingo.
         </p>
 
         <svg class="hero-card-flower" viewBox="0 0 220 220" fill="none" aria-hidden="true">
@@ -1070,7 +1174,7 @@
         </div>
         <p class="poster-quote">“Veintiuno con actitud, brillo dorado y cero pose.”</p>
         <p class="poster-note">
-          Sin código de vestimenta: ven como te sientas con más estilo y comodidad para bailar toda la noche.
+          Sin código de vestimenta: ven como te sientas con más estilo y comodidad para disfrutar toda la noche.
         </p>
       </aside>
     </section>
@@ -1102,7 +1206,7 @@
         <article class="info-card">
           <span class="info-tag">Hora</span>
           <p class="info-main">10:00 PM</p>
-          <p class="info-sub">Arrancamos a las 10:00 PM para prender la pista desde temprano.</p>
+          <p class="info-sub">Arrancamos a las 10:00 PM para empezar con toda la energía.</p>
         </article>
 
         <article class="info-card">
@@ -1151,12 +1255,12 @@
         <article class="rule-card rule-card--highlight" style="grid-column: 1 / -1;">
           <span class="rule-num">Pauta 05 · Vestimenta</span>
           <h3>Sin dress code</h3>
-          <p>No hay código de vestimenta formal: elige lo que te haga sentir cómoda y lista para bailar.</p>
+          <p>No hay código de vestimenta formal: elige lo que te haga sentir cómoda y lista para la noche.</p>
         </article>
       </div>
     </section>
 
-    <!-- APARTADO APARTE: REGALOS -->
+    <!-- APARTADO APARTE: REGALOS (NO ES PAUTA) -->
     <section class="section-block gifts-box" aria-labelledby="gifts-heading">
       <span class="info-tag">Apartado de regalos</span>
       <h2 class="section-title" id="gifts-heading">Sobre los regalos</h2>
@@ -1219,14 +1323,14 @@
     </section>
   </main>
 
-  <!-- BOTÓN DE MÚSICA (RITMO DISCOTEQUERO MOVIDO CON WEBAUDIO) -->
+  <!-- BOTÓN DE MÚSICA (ATMÓSFERA Y PULSO INSPIRADOS EN HEARTBEAT) -->
   <button type="button" class="audio-fab" id="audio-toggle-btn" aria-pressed="false" aria-label="Activar o pausar música de la fiesta">
     <span class="eq-bars" aria-hidden="true">
       <i></i>
       <i></i>
       <i></i>
     </span>
-    <span id="audio-label">Beat: Off</span>
+    <span id="audio-label">Heartbeat: Off</span>
   </button>
 
   <script>
@@ -1245,96 +1349,182 @@
       const audioToggleBtn = document.getElementById('audio-toggle-btn');
       const audioLabel = document.getElementById('audio-label');
 
+      // Cuenta regresiva hasta el sábado 10 de abril de 2027 a las 10:00 PM
+      const targetDate = new Date('2027-04-10T22:00:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+      const cdStatus = document.getElementById('countdown-status');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMins.textContent = '00';
+          cdSecs.textContent = '00';
+          cdStatus.textContent = '¡La fiesta ya empezó!';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Secuencia inspirada en la tensión hipnótica y el latido grave de "Heartbeat"
       let audioCtx = null;
       let isPlaying = false;
       let stepTimer = null;
       let stepIndex = 0;
 
-      // Ritmo discotequero rápido y bailable con línea de bajo y pulso de pista
-      const bassPattern = [110, 220, 130.81, 220, 146.83, 220, 164.81, 146.83];
-      const leadPattern = [440, 523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88];
+      // Progresión oscura y envolvente en La menor / Fa / Do / Sol
+      const bassLine = [
+        55.00, 55.00, 55.00, 55.00,
+        43.65, 43.65, 43.65, 43.65,
+        65.41, 65.41, 65.41, 65.41,
+        49.00, 49.00, 49.00, 49.00
+      ];
 
-      function triggerHihat(now, accented) {
-        const bufferSize = Math.floor(audioCtx.sampleRate * 0.045);
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.32));
+      // Motivo melódico tenso y repetitivo sobre el pulso
+      const synthPulse = [
+        220.00, 261.63, 329.63, 261.63,
+        174.61, 220.00, 261.63, 220.00,
+        196.00, 246.94, 293.66, 246.94,
+        164.81, 196.00, 246.94, 196.00
+      ];
+
+      // Capa superior brillante tipo arpegio nocturno
+      const shimmerArp = [
+        440.00, 0, 523.25, 659.25,
+        349.23, 0, 440.00, 523.25,
+        392.00, 0, 493.88, 587.33,
+        329.63, 0, 392.00, 493.88
+      ];
+
+      function triggerHeartbeatThump(now, doubleBeat) {
+        // Primer latido (lub)
+        const kick1 = audioCtx.createOscillator();
+        const kick1Gain = audioCtx.createGain();
+        kick1.type = 'sine';
+        kick1.frequency.setValueAtTime(118, now);
+        kick1.frequency.exponentialRampToValueAtTime(40, now + 0.16);
+
+        kick1Gain.gain.setValueAtTime(0.001, now);
+        kick1Gain.gain.linearRampToValueAtTime(0.24, now + 0.012);
+        kick1Gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+
+        kick1.connect(kick1Gain);
+        kick1Gain.connect(audioCtx.destination);
+        kick1.start(now);
+        kick1.stop(now + 0.2);
+
+        // Segundo latido sutil tipo "dub" en los tiempos pares
+        if (doubleBeat) {
+          const offset = 0.13;
+          const kick2 = audioCtx.createOscillator();
+          const kick2Gain = audioCtx.createGain();
+          kick2.type = 'sine';
+          kick2.frequency.setValueAtTime(96, now + offset);
+          kick2.frequency.exponentialRampToValueAtTime(38, now + offset + 0.13);
+
+          kick2Gain.gain.setValueAtTime(0.001, now + offset);
+          kick2Gain.gain.linearRampToValueAtTime(0.13, now + offset + 0.01);
+          kick2Gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.15);
+
+          kick2.connect(kick2Gain);
+          kick2Gain.connect(audioCtx.destination);
+          kick2.start(now + offset);
+          kick2.stop(now + offset + 0.16);
         }
-
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'highpass';
-        filter.frequency.setValueAtTime(7200, now);
-
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(accented ? 0.075 : 0.04, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-        noise.start(now);
       }
 
-      function playDiscoStep() {
+      function playHeartbeatStep() {
         if (!audioCtx || !isPlaying) return;
         const now = audioCtx.currentTime;
-        const bassFreq = bassPattern[stepIndex % bassPattern.length];
-        const leadFreq = leadPattern[stepIndex % leadPattern.length];
+        const idx = stepIndex % bassLine.length;
+        const bassFreq = bassLine[idx];
+        const pulseFreq = synthPulse[idx];
+        const arpFreq = shimmerArp[idx];
 
+        // Latido grave en cada tiempo fuerte (0, 4, 8, 12)
+        if (idx % 4 === 0) {
+          triggerHeartbeatThump(now, true);
+        } else if (idx % 2 === 0) {
+          triggerHeartbeatThump(now, false);
+        }
+
+        // Sub-bajo / bajo denso con filtro pasa-bajos cálido
         const bassOsc = audioCtx.createOscillator();
+        const bassFilter = audioCtx.createBiquadFilter();
         const bassGain = audioCtx.createGain();
+
         bassOsc.type = 'sawtooth';
         bassOsc.frequency.setValueAtTime(bassFreq, now);
 
-        const bassFilter = audioCtx.createBiquadFilter();
         bassFilter.type = 'lowpass';
-        bassFilter.frequency.setValueAtTime(620, now);
+        bassFilter.frequency.setValueAtTime(290, now);
+        bassFilter.frequency.exponentialRampToValueAtTime(140, now + 0.24);
 
         bassGain.gain.setValueAtTime(0.001, now);
-        bassGain.gain.linearRampToValueAtTime(0.105, now + 0.015);
-        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        bassGain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
 
         bassOsc.connect(bassFilter);
         bassFilter.connect(bassGain);
         bassGain.connect(audioCtx.destination);
         bassOsc.start(now);
-        bassOsc.stop(now + 0.18);
+        bassOsc.stop(now + 0.26);
 
-        const leadOsc = audioCtx.createOscillator();
-        const leadGain = audioCtx.createGain();
-        leadOsc.type = 'triangle';
-        leadOsc.frequency.setValueAtTime(leadFreq, now);
+        // Synth envolvente pulsante
+        const pulseOsc = audioCtx.createOscillator();
+        const pulseFilter = audioCtx.createBiquadFilter();
+        const pulseGain = audioCtx.createGain();
 
-        leadGain.gain.setValueAtTime(0.001, now);
-        leadGain.gain.linearRampToValueAtTime(0.06, now + 0.012);
-        leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        pulseOsc.type = 'triangle';
+        pulseOsc.frequency.setValueAtTime(pulseFreq, now);
 
-        leadOsc.connect(leadGain);
-        leadGain.connect(audioCtx.destination);
-        leadOsc.start(now);
-        leadOsc.stop(now + 0.15);
+        pulseFilter.type = 'lowpass';
+        pulseFilter.frequency.setValueAtTime(980, now);
 
-        if (stepIndex % 2 === 0) {
-          const kickOsc = audioCtx.createOscillator();
-          const kickGain = audioCtx.createGain();
-          kickOsc.type = 'sine';
-          kickOsc.frequency.setValueAtTime(145, now);
-          kickOsc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+        pulseGain.gain.setValueAtTime(0.001, now);
+        pulseGain.gain.linearRampToValueAtTime(0.065, now + 0.02);
+        pulseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
 
-          kickGain.gain.setValueAtTime(0.19, now);
-          kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        pulseOsc.connect(pulseFilter);
+        pulseFilter.connect(pulseGain);
+        pulseGain.connect(audioCtx.destination);
+        pulseOsc.start(now);
+        pulseOsc.stop(now + 0.23);
 
-          kickOsc.connect(kickGain);
-          kickGain.connect(audioCtx.destination);
-          kickOsc.start(now);
-          kickOsc.stop(now + 0.14);
+        // Nota brillante de tensión
+        if (arpFreq > 0) {
+          const arpOsc = audioCtx.createOscillator();
+          const arpGain = audioCtx.createGain();
+          arpOsc.type = 'sine';
+          arpOsc.frequency.setValueAtTime(arpFreq, now);
+
+          arpGain.gain.setValueAtTime(0.001, now);
+          arpGain.gain.linearRampToValueAtTime(0.035, now + 0.015);
+          arpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+          arpOsc.connect(arpGain);
+          arpGain.connect(audioCtx.destination);
+          arpOsc.start(now);
+          arpOsc.stop(now + 0.19);
         }
-
-        triggerHihat(now, stepIndex % 2 === 1);
 
         stepIndex += 1;
       }
@@ -1352,12 +1542,12 @@
 
         isPlaying = true;
         clearInterval(stepTimer);
-        playDiscoStep();
-        stepTimer = setInterval(playDiscoStep, 205);
+        playHeartbeatStep();
+        stepTimer = setInterval(playHeartbeatStep, 250);
 
         audioToggleBtn.classList.add('is-playing');
         audioToggleBtn.setAttribute('aria-pressed', 'true');
-        audioLabel.textContent = 'Beat: On';
+        audioLabel.textContent = 'Heartbeat: On';
       }
 
       function stopAudio() {
@@ -1365,7 +1555,7 @@
         clearInterval(stepTimer);
         audioToggleBtn.classList.remove('is-playing');
         audioToggleBtn.setAttribute('aria-pressed', 'false');
-        audioLabel.textContent = 'Beat: Off';
+        audioLabel.textContent = 'Heartbeat: Off';
       }
 
       audioToggleBtn.addEventListener('click', function () {
