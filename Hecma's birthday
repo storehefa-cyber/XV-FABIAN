@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecmary's Birthday — 21 Años</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-dark-mocha: #2b1a12;
+      --espresso: #3b2316;
+      --chocolate: #5d3924;
+      --caramel: #8c5d3c;
+      --sand: #e8dac8;
+      --cream: #f8f2ea;
+      --gold-foil: #cfa264;
+      --text-dark: #2c1b12;
+      --text-soft: #644937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(207, 162, 100, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(140, 93, 60, 0.35), transparent 42%),
+        linear-gradient(160deg, #3c2417 0%, #24150e 55%, #170d08 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      background: rgba(248, 242, 234, 0.94);
+      border: 1.5px solid var(--gold-foil);
+      color: var(--espresso);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      animation: softBounce 2.2s infinite ease-in-out;
+    }
+
+    .music-btn.visible {
+      display: flex;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .bars span {
+      width: 2.5px;
+      background: var(--chocolate);
+      border-radius: 2px;
+      animation: eq 0.75s infinite alternate ease-in-out;
+    }
+
+    .bars span:nth-child(2) { animation-delay: 0.2s; }
+    .bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    .music-btn.paused .bars span {
+      animation: none;
+      height: 4px;
+      opacity: 0.35;
+    }
+
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 13px; }
+    }
+
+    /* Pantalla 1: Sobre con estética collage/marrón/dorado */
+    .envelope-screen {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      position: relative;
+      transition: opacity 0.6s ease;
+    }
+
+    .envelope-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.45rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--cream);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 320px;
+      height: 215px;
+      cursor: pointer;
+      perspective: 1000px;
+      animation: floatCard 3.2s infinite ease-in-out;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .envelope-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #eadbc8, #cfb799);
+      border: 2px solid var(--gold-foil);
+      border-radius: 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(207, 162, 100, 0.25);
+      overflow: hidden;
+    }
+
+    .envelope-base::after {
+      content: '';
+      position: absolute;
+      right: -26px;
+      bottom: -26px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      opacity: 0.22;
+      background-image: radial-gradient(#3b2316 32%, transparent 34%),
+                        radial-gradient(#8c5d3c 24%, transparent 26%);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      transform: rotate(-18deg);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #5d3924 0%, #3b2316 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 2px solid var(--gold-foil);
+      transform-origin: top;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+    }
+
+    .envelope-wrapper.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #dfb679, #9b6944 58%, #492b18 100%);
+      border: 2.5px solid var(--cream);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--cream);
+      text-align: center;
+      animation: sealPulse 2.3s infinite ease-in-out;
+    }
+
+    .wax-seal .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 0.95;
+    }
+
+    .wax-seal .sub {
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .tap-hint {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--sand);
+      animation: blinkHint 1.9s infinite ease-in-out;
+    }
+
+    @keyframes blinkHint {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* Pantalla 2: Transición con bola disco y brillo cálido */
+    .transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #5d3924 0%, #24150e 75%);
+      z-index: 900;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .transition-overlay.active {
+      display: flex;
+      animation: overlayFade 1.65s ease forwards;
+    }
+
+    @keyframes overlayFade {
+      0% { opacity: 0; transform: scale(0.97); }
+      25% { opacity: 1; transform: scale(1); }
+      82% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.04); }
+    }
+
+    .disco-orb {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-foil);
+      background:
+        repeating-linear-gradient(90deg, rgba(248, 242, 234, 0.55) 0 8px, rgba(140, 93, 60, 0.35) 8px 16px),
+        repeating-linear-gradient(0deg, rgba(207, 162, 100, 0.55) 0 8px, rgba(59, 35, 22, 0.45) 8px 16px);
+      box-shadow: 0 0 36px rgba(207, 162, 100, 0.55);
+      margin-bottom: 16px;
+      animation: spinSlow 1.65s linear forwards;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg) scale(0.85); }
+      to { transform: rotate(140deg) scale(1.08); }
+    }
+
+    .transition-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .transition-sub {
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-foil);
+      margin-top: 4px;
+    }
+
+    /* Pantalla 3: Invitación estilo editorial + collage cálido */
+    .invitation-container {
+      display: none;
+      width: 100%;
+      max-width: 540px;
+      padding: 66px 16px 48px;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .invitation-container.visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: linear-gradient(180deg, #fbf7f1 0%, #efe3d2 100%);
+      border: 2px solid var(--gold-foil);
+      border-radius: 28px;
+      padding: 30px 22px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Detalle decorativo sutil inspirada en collage y animal print cálido */
+    .collage-accent-top {
+      position: absolute;
+      top: -28px;
+      right: -28px;
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      opacity: 0.16;
+      background-image: radial-gradient(#3b2316 30%, transparent 32%),
+                        radial-gradient(#9b6944 22%, transparent 24%);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      pointer-events: none;
+    }
+
+    .collage-accent-bottom {
+      position: absolute;
+      bottom: -34px;
+      left: -34px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      opacity: 0.15;
+      background-image: radial-gradient(#3b2316 30%, transparent 32%),
+                        radial-gradient(#cfa264 22%, transparent 24%);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      pointer-events: none;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--chocolate);
+      border-bottom: 1.5px solid var(--gold-foil);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .hero-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--espresso);
+      line-height: 1.02;
+    }
+
+    .hero-header .age-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--caramel);
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .hero-header p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.58;
+      margin-top: 12px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-box {
+      background: rgba(59, 35, 22, 0.06);
+      border: 1px solid rgba(140, 93, 60, 0.4);
+      border-radius: 18px;
+      padding: 15px 12px;
+      margin-bottom: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--chocolate);
+      margin-bottom: 11px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-unit {
+      background: #fcf8f2;
+      border: 1px solid #d8c2a5;
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .time-unit span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .time-unit small {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      letter-spacing: 1px;
+    }
+
+    /* Bloques de información */
+    .info-block {
+      background: rgba(252, 248, 242, 0.85);
+      border-left: 3.5px solid var(--chocolate);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 13px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .info-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .info-block p {
+      font-size: 0.89rem;
+      color: var(--text-dark);
+      line-height: 1.58;
+    }
+
+    /* Botón animado */
+    .action-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 15px 20px;
+      margin-top: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #5d3924, #341e12);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(52, 30, 18, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: softBounce 2.4s infinite ease-in-out;
+    }
+
+    .action-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(248, 242, 234, 0.35), transparent);
+      transform: skewX(-25deg);
+      animation: shineSweep 3.2s infinite ease-in-out;
+    }
+
+    .action-btn:hover,
+    .action-btn:active {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 14px 30px rgba(52, 30, 18, 0.45);
+    }
+
+    @keyframes softBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.022); }
+    }
+
+    @keyframes shineSweep {
+      0%, 55% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .closing-note {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbb395;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+
+    .closing-note strong {
+      color: var(--espresso);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón flotante de música -->
+  <button id="musicBtn" class="music-btn" onclick="toggleAudio()">
+    <div class="bars">
+      <span></span><span></span><span></span>
+    </div>
+    <span id="musicLabel">MÚSICA ON</span>
+  </button>
+
+  <!-- Pantalla 1: Sobre -->
+  <section id="envelopeScreen" class="envelope-screen">
+    <h2 class="cover-title">Ecmary's Birthday</h2>
+    <div id="envelopeWrapper" class="envelope-wrapper" onclick="openInvitation()">
+      <div class="envelope-base"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">
+        <span class="num">21</span>
+        <span class="sub">Hecmary</span>
+      </div>
+    </div>
+    <p class="tap-hint">Toca el sobre para abrir</p>
+  </section>
+
+  <!-- Pantalla 2: Transición -->
+  <div id="transitionOverlay" class="transition-overlay">
+    <div class="disco-orb"></div>
+    <div class="transition-title">Ecmary's Birthday</div>
+    <div class="transition-sub">21 Años · Noche Diferente</div>
+  </div>
+
+  <!-- Pantalla 3: Invitación completa -->
+  <main id="invitationContainer" class="invitation-container">
+    <div class="card">
+      <div class="collage-accent-top"></div>
+      <div class="collage-accent-bottom"></div>
+
+      <div class="hero-header">
+        <span class="hero-kicker">Save The Night</span>
+        <h1>Ecmary's Birthday</h1>
+        <div class="age-line">Mis 21 Años · Hecmary</div>
+        <p>Se vienen los 21 y quiero compartir esta noche contigo en un ambiente con onda, buena música y mucha actitud.</p>
+      </div>
+
+      <!-- Cuenta regresiva -->
+      <div class="countdown-box">
+        <div class="countdown-label">Cuenta regresiva</div>
+        <div class="countdown-grid">
+          <div class="time-unit"><span id="days">00</span><small>Días</small></div>
+          <div class="time-unit"><span id="hours">00</span><small>Horas</small></div>
+          <div class="time-unit"><span id="minutes">00</span><small>Min</small></div>
+          <div class="time-unit"><span id="seconds">00</span><small>Seg</small></div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h3>Fecha y Hora</h3>
+        <p><strong>Sábado, 10 de abril de 2027</strong><br>
+        Hora: <strong>10:00 PM</strong> — Llega con buena energía desde el inicio.</p>
+      </div>
+
+      <div class="info-block">
+        <h3>Ubicación</h3>
+        <p><strong>Flor Amarillo</strong>, Brisas del Aeropuerto, Calle Páez, Casa 25-10 <em>(Mi casa)</em>.</p>
+      </div>
+
+      <div class="info-block">
+        <h3>Pautas de la Noche</h3>
+        <p><strong>Cero aburrimiento:</strong> Aquí todos venimos a divertirnos porque es una noche diferente.<br>
+        Evento exclusivamente <strong>a partir de 18 años</strong>.<br>
+        <strong>Trae tu propia bebida</strong> (bebidas alcohólicas permitidas).</p>
+      </div>
+
+      <div class="info-block">
+        <h3>Hora Loca</h3>
+        <p>Ya contamos con elementos para la <strong>Hora Loca</strong>, pero si es de tu agrado traer más para sumar ambiente (espumas, disfraces, elementos LED o pitos), puedes hacerlo de manera totalmente opcional.</p>
+      </div>
+
+      <div class="info-block">
+        <h3>Obsequios</h3>
+        <p>Si es de tu agrado traerme un regalo, tráelo; cualquier cosa será aceptada y recibida con mucho cariño.</p>
+      </div>
+
+      <a
+        class="action-btn"
+        href="https://wa.me/584126477837?text=%C2%A1Hola%20Hecmary!%20Confirmo%20mi%20asistencia%20a%20tu%20cumplea%C3%B1os%2021%20el%20s%C3%A1bado%2010%20de%20abril."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Confirmar por WhatsApp
+      </a>
+
+      <p class="closing-note">
+        Ven preparado porque esto sigue hasta el <strong>domingo 11 de abril</strong>. ¡Nos vemos ahí!
+      </p>
+    </div>
+  </main>
+
+  <script>
+    let audioCtx = null;
+    let isPlaying = false;
+    let grooveTimer = null;
+
+    function playIntroPulse() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const notes = [146.83, 196.00, 220.00, 293.66];
+        notes.forEach((freq, i) => {
+          const now = audioCtx.currentTime + i * 0.1;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function startUpbeatGroove() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const bassLine = [110, 110, 130.81, 146.83, 164.81, 146.83, 130.81, 123.47];
+      const leadPattern = [440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 493.88];
+      let step = 0;
+
+      function tick() {
+        if (!isPlaying) return;
+        const now = audioCtx.currentTime;
+
+        // Bajo movidito
+        const bassFreq = bassLine[step % bassLine.length];
+        const bassOsc = audioCtx.createOscillator();
+        const bassGain = audioCtx.createGain();
+        bassOsc.type = 'triangle';
+        bassOsc.frequency.setValueAtTime(bassFreq, now);
+        bassGain.gain.setValueAtTime(0.09, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        bassOsc.connect(bassGain);
+        bassGain.connect(audioCtx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.25);
+
+        // Melodía suave con ritmo
+        const leadFreq = leadPattern[step % leadPattern.length];
+        if (leadFreq > 0) {
+          const leadOsc = audioCtx.createOscillator();
+          const leadGain = audioCtx.createGain();
+          leadOsc.type = 'sine';
+          leadOsc.frequency.setValueAtTime(leadFreq, now);
+          leadGain.gain.setValueAtTime(0.045, now);
+          leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          leadOsc.connect(leadGain);
+          leadGain.connect(audioCtx.destination);
+          leadOsc.start(now);
+          leadOsc.stop(now + 0.23);
+        }
+
+        step++;
+      }
+
+      tick();
+      grooveTimer = setInterval(tick, 280);
+    }
+
+    function toggleAudio() {
+      const btn = document.getElementById('musicBtn');
+      const label = document.getElementById('musicLabel');
+      if (isPlaying) {
+        isPlaying = false;
+        btn.classList.add('paused');
+        label.textContent = 'MÚSICA OFF';
+        clearInterval(grooveTimer);
+      } else {
+        isPlaying = true;
+        btn.classList.remove('paused');
+        label.textContent = 'MÚSICA ON';
+        startUpbeatGroove();
+      }
+    }
+
+    function openInvitation() {
+      const wrapper = document.getElementById('envelopeWrapper');
+      const envelopeScreen = document.getElementById('envelopeScreen');
+      const transitionOverlay = document.getElementById('transitionOverlay');
+      const invitationContainer = document.getElementById('invitationContainer');
+
+      wrapper.classList.add('opening');
+      playIntroPulse();
+
+      setTimeout(() => {
+        envelopeScreen.classList.add('hidden');
+        transitionOverlay.classList.add('active');
+      }, 450);
+
+      setTimeout(() => {
+        transitionOverlay.classList.remove('active');
+        invitationContainer.classList.add('visible');
+        isPlaying = true;
+        document.getElementById('musicBtn').classList.add('visible');
+        startUpbeatGroove();
+      }, 1900);
+    }
+
+    // Cuenta regresiva: Sábado 10 de abril de 2027 a las 10:00 PM (hora Venezuela -04:00)
+    const eventDate = new Date('2027-04-10T22:00:00-04:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
