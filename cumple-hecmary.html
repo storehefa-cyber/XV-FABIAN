@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hekmari · 21 Años · Party File</title>
+  <title>Hecmary · 21 Años · Party File</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -49,7 +49,6 @@
       position: relative;
     }
 
-    /* Grano editorial sutil y luces de pista */
     body::before {
       content: "";
       position: fixed;
@@ -158,7 +157,6 @@
       transform: translateY(-4px);
     }
 
-    /* Solapas decorativas rebeldes */
     .envelope-flap-left,
     .envelope-flap-right {
       position: absolute;
@@ -294,7 +292,6 @@
       transform: translateY(0);
     }
 
-    /* Barra superior tipo pase/archivo */
     .file-topbar {
       display: flex;
       flex-wrap: wrap;
@@ -352,10 +349,14 @@
       border: 1px solid var(--border-line);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .sticker-pill {
       display: inline-block;
+      align-self: flex-start;
       font-family: 'Syne', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
@@ -395,51 +396,8 @@
       font-size: 1rem;
       line-height: 1.55;
       max-width: 52ch;
-      margin-bottom: 22px;
     }
 
-    .hero-meta-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 480px) {
-      .hero-meta-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .meta-box {
-      background: rgba(18, 12, 8, 0.72);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 13px 15px;
-    }
-
-    .meta-box .label {
-      display: block;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-gold);
-      margin-bottom: 4px;
-    }
-
-    .meta-box .value {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--ink-cream);
-    }
-
-    .meta-box .detail {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    /* Tarjeta lateral tipo poster / bola disco */
     .hero-side-poster {
       border-radius: 24px;
       padding: 24px 22px;
@@ -490,7 +448,7 @@
       padding-top: 14px;
     }
 
-    /* Cinta marquee fiestera sin emojis */
+    /* Cinta marquee fiestera con movimiento */
     .party-marquee {
       overflow: hidden;
       white-space: nowrap;
@@ -498,7 +456,7 @@
       border-bottom: 1px solid var(--border-line);
       background: rgba(29, 18, 12, 0.85);
       padding: 10px 0;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
     .marquee-track {
@@ -517,9 +475,14 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Secciones */
+    /* Encabezados de sección */
+    .section-block {
+      margin-bottom: 32px;
+    }
+
     .section-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
@@ -542,12 +505,56 @@
       color: var(--ink-muted);
     }
 
-    /* Pautas separadas en cuadrícula clara */
+    /* Sección dedicada: Fecha, Hora y Lugar */
+    .when-where-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .when-where-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      background: linear-gradient(155deg, var(--card-elevated) 0%, #1d110b 100%);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      padding: 20px 18px;
+    }
+
+    .info-tag {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .info-main {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-cream);
+      margin-bottom: 6px;
+    }
+
+    .info-sub {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-sand);
+    }
+
+    /* Pautas separadas en cuadrícula */
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 32px;
     }
 
     @media (max-width: 680px) {
@@ -600,30 +607,22 @@
       color: var(--ink-sand);
     }
 
-    /* Bloque de ubicación y cierre */
-    .spot-box {
-      background: linear-gradient(140deg, var(--card-elevated) 0%, #1d110b 100%);
+    /* Apartado aparte para regalos (no es una pauta obligatoria) */
+    .gifts-box {
+      background: linear-gradient(145deg, rgba(44, 26, 17, 0.95) 0%, rgba(24, 14, 9, 0.98) 100%);
       border: 1px solid var(--border-line);
       border-radius: 22px;
-      padding: 24px 22px;
-      margin-bottom: 32px;
+      padding: 22px 22px;
     }
 
-    .spot-address {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--ink-cream);
-      margin: 8px 0 6px;
-    }
-
-    .spot-sub {
+    .gifts-box p {
       color: var(--ink-sand);
-      font-size: 0.94rem;
-      line-height: 1.55;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      margin-top: 6px;
     }
 
-    /* Panel de confirmación con múltiples opciones (estilo Fabián) */
+    /* Panel de confirmación con múltiples opciones */
     .rsvp-panel {
       background:
         radial-gradient(circle at 90% 15%, rgba(201, 123, 62, 0.2), transparent 45%),
@@ -784,7 +783,7 @@
   <section id="envelope-gate" aria-label="Entrada de la invitación">
     <div class="gate-tag">Pase de Acceso · 21 Años</div>
 
-    <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="Abrir sobre de la fiesta de Hekmari">
+    <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="Abrir sobre de la fiesta de Hecmary">
       <div class="envelope-body">
         <div class="envelope-flap-left"></div>
         <div class="envelope-flap-right"></div>
@@ -792,7 +791,7 @@
 
         <div class="wax-badge">
           <span class="num">21</span>
-          <span class="sub">Hekmari</span>
+          <span class="sub">Hecmary</span>
         </div>
 
         <div class="envelope-caption">
@@ -816,23 +815,10 @@
     <section class="hero-collage">
       <div class="hero-main-card">
         <span class="sticker-pill">Noche de descontrol bonito</span>
-        <h1 class="hero-title">Hekmari<br /><em>cumple 21</em></h1>
+        <h1 class="hero-title">Hecmary<br /><em>cumple 21</em></h1>
         <p class="hero-sub">
-          Nada de etiqueta rígida ni poses acartonadas. Luces cálidas, marrones profundos, buena música y una noche larga desde las 10:00 PM hasta que el cuerpo aguante el domingo 11 de abril.
+          Nada de etiqueta rígida ni poses acartonadas. Luces cálidas, marrones profundos, buena música y una noche larga para disfrutar desde el arranque hasta el domingo.
         </p>
-
-        <div class="hero-meta-strip">
-          <div class="meta-box">
-            <span class="label">Fecha y arranque</span>
-            <span class="value">Sábado 10 de abril, 2027</span>
-            <span class="detail">Desde las 10:00 PM hasta el domingo 11 de abril</span>
-          </div>
-          <div class="meta-box">
-            <span class="label">Punto de encuentro</span>
-            <span class="value">Flor Amarillo · Casa 25-10</span>
-            <span class="detail">Brisas del Aeropuerto, Calle Páez (Mi casa)</span>
-          </div>
-        </div>
       </div>
 
       <aside class="hero-side-poster">
@@ -846,16 +832,44 @@
 
     <div class="party-marquee" aria-hidden="true">
       <div class="marquee-track">
-        HEKMARI 21 · SABADO 10 ABRIL 2027 · 10:00 PM · HASTA EL DOMINGO 11 · CERO ABURRIMIENTO · SOLO +18 · BYOB · HORA LOCA OPCIONAL ·&nbsp;
-        HEKMARI 21 · SABADO 10 ABRIL 2027 · 10:00 PM · HASTA EL DOMINGO 11 · CERO ABURRIMIENTO · SOLO +18 · BYOB · HORA LOCA OPCIONAL ·&nbsp;
+        HECMARY 21 · SABADO 10 ABRIL 2027 · 10:00 PM · HASTA EL DOMINGO 11 · CERO ABURRIMIENTO · SOLO +18 · BYOB · HORA LOCA OPCIONAL ·&nbsp;
+        HECMARY 21 · SABADO 10 ABRIL 2027 · 10:00 PM · HASTA EL DOMINGO 11 · CERO ABURRIMIENTO · SOLO +18 · BYOB · HORA LOCA OPCIONAL ·&nbsp;
       </div>
     </div>
 
-    <!-- PAUTAS SEPARADAS Y ORDENADAS -->
-    <section aria-labelledby="rules-heading">
+    <!-- SECCIÓN APARTE: FECHA, HORA Y LUGAR -->
+    <section class="section-block" aria-labelledby="schedule-heading">
       <div class="section-head">
-        <h2 class="section-title" id="rules-heading">Pautas de la noche</h2>
-        <span class="section-kicker">Clarito y por partes</span>
+        <h2 class="section-title" id="schedule-heading">Fecha, hora y lugar</h2>
+        <span class="section-kicker">Coordenadas de la noche</span>
+      </div>
+
+      <div class="when-where-grid">
+        <article class="info-card">
+          <span class="info-tag">Fecha</span>
+          <p class="info-main">Sábado 10 de abril, 2027</p>
+          <p class="info-sub">La noche se extiende hasta el domingo 11 de abril.</p>
+        </article>
+
+        <article class="info-card">
+          <span class="info-tag">Hora</span>
+          <p class="info-main">10:00 PM</p>
+          <p class="info-sub">Arrancamos a las 10:00 PM para empezar con toda la energía.</p>
+        </article>
+
+        <article class="info-card">
+          <span class="info-tag">Lugar</span>
+          <p class="info-main">Flor Amarillo · Casa 25-10</p>
+          <p class="info-sub">Brisas del Aeropuerto, Calle Páez (Mi casa).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE PAUTAS -->
+    <section class="section-block" aria-labelledby="rules-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="rules-heading">Pautas de la fiesta</h2>
+        <span class="section-kicker">Lo que mueve la noche</span>
       </div>
 
       <div class="rules-grid">
@@ -883,33 +897,28 @@
           <p>Si quieres llevar detalles o accesorios de Hora Loca para animar el momento, son bienvenidos.</p>
         </article>
 
-        <article class="rule-card">
-          <span class="rule-num">Pauta 05 · Regalos</span>
-          <h3>Lo que quieras traer</h3>
-          <p>No se pide dinero. Cualquier detalle o regalo que quieras llevar será recibido con cariño.</p>
-        </article>
-
-        <article class="rule-card rule-card--highlight">
-          <span class="rule-num">Pauta 06 · Duración y Vestimenta</span>
-          <h3>Sin dress code y hasta el domingo</h3>
-          <p>Arrancamos el sábado 10 de abril a las 10:00 PM y seguimos hasta el domingo 11 de abril, sin ropa formal obligatoria.</p>
+        <article class="rule-card rule-card--highlight" style="grid-column: 1 / -1;">
+          <span class="rule-num">Pauta 05 · Vestimenta</span>
+          <h3>Sin dress code</h3>
+          <p>No hay código de vestimenta formal: elige lo que te haga sentir cómoda y lista para la pista.</p>
         </article>
       </div>
     </section>
 
-    <!-- UBICACIÓN -->
-    <section class="spot-box" aria-labelledby="spot-heading">
-      <span class="section-kicker">Ubicación</span>
-      <h2 class="section-title" id="spot-heading">¿Dónde nos vemos?</h2>
-      <p class="spot-address">Flor Amarillo, Brisas del Aeropuerto, Calle Páez, Casa 25-10</p>
-      <p class="spot-sub">Es en mi casa. Llega puntual a las 10:00 PM del sábado 10 de abril de 2027 para no perderte el arranque.</p>
+    <!-- APARTADO APARTE: REGALOS -->
+    <section class="section-block gifts-box" aria-labelledby="gifts-heading">
+      <span class="info-tag">Apartado de regalos</span>
+      <h2 class="section-title" id="gifts-heading">Sobre los regalos</h2>
+      <p>
+        No es obligatorio ni se pide dinero. Si deseas llevar algún detalle o regalo, será recibido con mucho cariño; lo más importante es que vengas a disfrutar.
+      </p>
     </section>
 
     <!-- CONFIRMACIÓN CON MÚLTIPLES OPCIONES -->
     <section class="rsvp-panel" aria-labelledby="rsvp-heading">
       <span class="section-kicker">Confirmación</span>
       <h2 class="section-title" id="rsvp-heading">Avisa que vas</h2>
-      <p class="spot-sub">Elige la opción que te quede más cómoda para confirmar tu asistencia por WhatsApp:</p>
+      <p class="info-sub">Elige la opción que te quede más cómoda para confirmar tu asistencia por WhatsApp:</p>
 
       <div class="rsvp-number-row">
         <div>
@@ -929,7 +938,7 @@
         <a
           class="action-btn"
           id="wa-direct-link"
-          href="https://wa.me/584126477837?text=Hola%20Hekmari%2C%20confirmo%20que%20voy%20a%20tu%20cumple%20de%2021%20el%20s%C3%A1bado%2010%20de%20abril%20a%20las%2010%3A00%20PM."
+          href="https://wa.me/584126477837?text=Hola%20Hecmary%2C%20confirmo%20que%20voy%20a%20tu%20cumple%20de%2021%20el%20s%C3%A1bado%2010%20de%20abril%20a%20las%2010%3A00%20PM."
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -938,7 +947,7 @@
       </div>
 
       <div class="message-preview" id="rsvp-message-box">
-        Hola Hekmari, confirmo que voy a tu cumple de 21 el sábado 10 de abril a las 10:00 PM.
+        Hola Hecmary, confirmo que voy a tu cumple de 21 el sábado 10 de abril a las 10:00 PM.
       </div>
 
       <div class="toast-feedback" id="toast-feedback" role="status" aria-live="polite"></div>
@@ -965,7 +974,7 @@
       const copyPhoneBtn = document.getElementById('copy-phone-btn');
       const copyMsgBtn = document.getElementById('copy-msg-btn');
       const toastFeedback = document.getElementById('toast-feedback');
-      const messageText = 'Hola Hekmari, confirmo que voy a tu cumple de 21 el sábado 10 de abril a las 10:00 PM.';
+      const messageText = 'Hola Hecmary, confirmo que voy a tu cumple de 21 el sábado 10 de abril a las 10:00 PM.';
       const phoneNumber = '0412-647-7837';
 
       const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -976,7 +985,6 @@
       let stepTimer = null;
       let stepIndex = 0;
 
-      // Secuencia movida y cálida (bajo groovy + pulso suave sin dependencias externas)
       const bassNotes = [110, 110, 130.81, 146.83, 164.81, 146.83, 130.81, 98];
 
       function playGrooveStep() {
@@ -984,7 +992,6 @@
         const now = audioCtx.currentTime;
         const freq = bassNotes[stepIndex % bassNotes.length];
 
-        // Pulso grave cálido
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
@@ -999,7 +1006,6 @@
         osc.start(now);
         osc.stop(now + 0.3);
 
-        // Golpe rítmico suave cada 2 pasos
         if (stepIndex % 2 === 0) {
           const kickOsc = audioCtx.createOscillator();
           const kickGain = audioCtx.createGain();
