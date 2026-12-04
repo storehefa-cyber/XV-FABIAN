@@ -41,8 +41,8 @@
       min-height: 100vh;
       background-color: var(--bg-obsidian);
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.26) 0%, transparent 56%),
-        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.28) 0%, transparent 56%),
+        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
         linear-gradient(45deg, #0b0e16 25%, transparent 25%),
         linear-gradient(-45deg, #0b0e16 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, #0b0e16 75%),
@@ -66,7 +66,7 @@
       }
       50% {
         transform: translate(-50%, -55%) scale(1.07);
-        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.92), 0 0 30px rgba(56, 189, 248, 1);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.92), 0 0 32px rgba(56, 189, 248, 1);
       }
     }
 
@@ -81,12 +81,12 @@
 
     @keyframes pulseHintText {
       0%, 100% {
-        opacity: 0.72;
+        opacity: 0.75;
         transform: scale(1);
       }
       50% {
         opacity: 1;
-        transform: scale(1.03);
+        transform: scale(1.04);
       }
     }
 
@@ -367,7 +367,7 @@
     }
 
     /* =========================================================
-       PANTALLA 1: SOBRE INTERACTIVO 3D (SIN BOTÓN EXTRA)
+       PANTALLA 1: PORTADA LIMPIA CON SOBRE INTERACTIVO 3D
     ========================================================== */
     .envelope-screen {
       min-height: 100vh;
@@ -391,62 +391,19 @@
       padding: 16px 0;
     }
 
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: rgba(0, 102, 255, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: var(--blue-cyan);
-      font-family: var(--font-racing);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .intro-heading {
-      font-family: var(--font-racing);
-      font-size: clamp(1.45rem, 6vw, 2.05rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .intro-highlight {
-      display: block;
-      font-size: clamp(1.95rem, 7.8vw, 2.6rem);
-      color: var(--blue-cyan);
-      -webkit-text-fill-color: var(--blue-cyan);
-      text-shadow: 0 0 28px rgba(0, 102, 255, 0.88);
-      margin-top: 2px;
-    }
-
-    .intro-subtitle {
-      font-size: 0.82rem;
-      color: var(--silver-muted);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 30px;
-    }
-
-    /* Escena del sobre 3D */
+    /* Escena del sobre 3D centrado */
     .envelope-scene {
       perspective: 1100px;
       width: 100%;
-      max-width: 355px;
-      margin: 0 auto 22px;
+      max-width: 365px;
+      margin: 0 auto 24px;
       animation: floatEnvelope 3.8s ease-in-out infinite;
     }
 
     .envelope-box {
       position: relative;
       width: 100%;
-      height: 234px;
+      height: 242px;
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
@@ -467,7 +424,7 @@
       border-radius: 18px;
       background: linear-gradient(145deg, #081e45 0%, #030914 100%);
       border: 1.5px solid rgba(248, 250, 252, 0.45);
-      box-shadow: 0 24px 45px rgba(0, 0, 0, 0.88), 0 0 34px rgba(0, 102, 255, 0.38);
+      box-shadow: 0 24px 45px rgba(0, 0, 0, 0.88), 0 0 36px rgba(0, 102, 255, 0.4);
       overflow: hidden;
     }
 
@@ -584,8 +541,8 @@
       position: absolute;
       top: 52%;
       left: 50%;
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff 0%, #cbd5e1 48%, #475569 85%, #0f172a 100%);
       border: 2.5px solid #ffffff;
@@ -601,14 +558,14 @@
     .envelope-seal span {
       font-family: var(--font-serif);
       font-weight: 800;
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       color: #07090e;
       line-height: 1;
     }
 
     .envelope-seal small {
       font-family: var(--font-racing);
-      font-size: 0.54rem;
+      font-size: 0.56rem;
       font-weight: 800;
       color: #0044aa;
       letter-spacing: 0.08em;
@@ -633,7 +590,7 @@
       z-index: 5;
     }
 
-    /* Texto sutil debajo del sobre */
+    /* Indicador sutil debajo del sobre */
     .tap-envelope-hint {
       font-family: var(--font-racing);
       font-size: 0.8rem;
@@ -758,6 +715,22 @@
       right: 0;
       height: 3px;
       background: linear-gradient(90deg, transparent, var(--blue-cyan), var(--blue-electric), transparent);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(0, 102, 255, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: var(--blue-cyan);
+      font-family: var(--font-racing);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
     .hero-name {
@@ -1436,21 +1409,13 @@
   </div>
 
   <!-- =========================================================
-       PANTALLA 1: SOBRE INTERACTIVO 3D (SIN BOTÓN EXTRA)
+       PANTALLA 1: PORTADA LIMPIA CON SOBRE INTERACTIVO 3D
   ========================================================== -->
   <section id="envelope-screen" class="envelope-screen" aria-label="Sobre de invitación">
     <div class="checkered-bar" style="max-width: 420px;"></div>
 
     <div class="envelope-container">
-      <div class="badge-pill">Gran Premio • Pase VIP de Carreras</div>
-
-      <h1 class="intro-heading chrome-title">
-        Estás invitado a los
-        <span class="intro-highlight">XV de Fabián</span>
-      </h1>
-      <p class="intro-subtitle">Negro • Azul • Plateado • Carreras</p>
-
-      <!-- Sobre interactivo 3D -->
+      <!-- Sobre interactivo 3D centrado (sin texto de colores arriba ni botón redundante abajo) -->
       <div class="envelope-scene">
         <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Toca el sobre para abrir tu pase VIP de los XV de Fabián">
           <div class="envelope-back">
@@ -1506,7 +1471,7 @@
       <article class="vip-card hero-card">
         <div class="hero-top-accent"></div>
         <div class="badge-pill">Gran Premio • Edición Especial 15 Años</div>
-        <h2 class="hero-name chrome-title">LOS XV DE FABIÁN</h2>
+        <h2 class="hero-name chrome-title">XV AÑOS DE FABIÁN</h2>
         <div class="hero-xv-row">
           <span class="hero-line"></span>
           <span class="hero-xv-label">Edición Especial 15 Años</span>
@@ -1641,9 +1606,9 @@
           <div class="rule-item">
             <span class="rule-num">3</span>
             <div>
-              <h4 class="rule-title">Accesorios para la Hora Loca</h4>
+              <h4 class="rule-title">Hora Loca</h4>
               <p class="rule-text">
-                Para la Hora Loca, trae tus accesorios para encender la noche: <strong style="color:#ffffff;">espumas, trompetas, pitos, gorros, pelucas, elementos LED y disfraces</strong>.
+                ...y prepárate para la <strong style="color:#ffffff;">Hora Loca</strong> con elementos luminosos y sorpresas que tenemos para ti. Si te gusta mucho el ambiente, <strong style="color:#ffffff;">¿te gustaría sumar más energía?</strong> Trae tus propios accesorios extra (<strong style="color:#ffffff;">espumas, disfraces, pitos, elementos LED... ¡lo que quieras aportar a la pista!</strong>) para encenderla aún más, ¡aunque ya tenemos suficiente diversión asegurada para todos!
               </p>
             </div>
           </div>
@@ -1728,7 +1693,7 @@
         <a
           id="btn-whatsapp-main"
           class="btn-whatsapp"
-          href="https://api.whatsapp.com/send?phone=584144036802&text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Fabi%C3%A1n%20el%20s%C3%A1bado%2019%20de%20diciembre%20de%202026%20a%20las%2010%3A00%20PM.%20%C2%A1Nos%20vemos%20en%20la%20pista!"
+          href="https://wa.me/584144036802?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Fabi%C3%A1n%20el%20s%C3%A1bado%2019%20de%20diciembre%20de%202026%20a%20las%2010%3A00%20PM.%20%C2%A1Nos%20vemos%20en%20la%20pista!"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -1739,11 +1704,11 @@
           <a
             id="btn-whatsapp-wame"
             class="btn-rsvp-alt"
-            href="https://wa.me/584144036802?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Fabi%C3%A1n%20el%20s%C3%A1bado%2019%20de%20diciembre%20de%202026%20a%20las%2010%3A00%20PM.%20%C2%A1Nos%20vemos%20en%20la%20pista!"
+            href="https://api.whatsapp.com/send?phone=584144036802&text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Fabi%C3%A1n%20el%20s%C3%A1bado%2019%20de%20diciembre%20de%202026%20a%20las%2010%3A00%20PM.%20%C2%A1Nos%20vemos%20en%20la%20pista!"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Enlace wa.me
+            Enlace alternativo
           </a>
           <button id="btn-copy-message" type="button" class="btn-rsvp-alt">
             Copiar mensaje
@@ -1819,7 +1784,6 @@
           masterGain.gain.setValueAtTime(0.42, audioCtx.currentTime);
           masterGain.connect(audioCtx.destination);
 
-          // Buffer de ruido blanco reutilizable para hi-hats, snare y viento del auto
           var bufferSize = audioCtx.sampleRate * 1.5;
           noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
           var output = noiseBuffer.getChannelData(0);
@@ -1855,7 +1819,6 @@
         var now = ctx.currentTime;
         var duration = 1.25;
 
-        // Oscilador principal de motor (sawtooth) + sub-armónico
         var osc1 = ctx.createOscillator();
         var osc2 = ctx.createOscillator();
         var engineFilter = ctx.createBiquadFilter();
@@ -1864,7 +1827,6 @@
         osc1.type = 'sawtooth';
         osc2.type = 'triangle';
 
-        // Curva de aceleración con cambios de marcha y caída Doppler al pasar
         osc1.frequency.setValueAtTime(68, now);
         osc1.frequency.exponentialRampToValueAtTime(165, now + 0.35);
         osc1.frequency.setValueAtTime(125, now + 0.38);
@@ -1898,7 +1860,6 @@
         osc1.stop(now + duration);
         osc2.stop(now + duration);
 
-        // Ráfaga aerodinámica de viento al cruzar
         if (noiseBuffer) {
           var whooshSrc = ctx.createBufferSource();
           whooshSrc.buffer = noiseBuffer;
@@ -1923,7 +1884,6 @@
         }
       }
 
-      // Instrumentos sintetizados para pista energética de carreras (132 BPM)
       function triggerKick(time) {
         var osc = audioCtx.createOscillator();
         var gain = audioCtx.createGain();
@@ -2044,8 +2004,7 @@
         osc2.stop(time + dur + 0.02);
       }
 
-      // Secuenciador de 32 pasos (2 compases en bucle estilo pop-rock / synth-pop de carreras)
-      // Tonalidad: Mi menor / Sol mayor brillante (E2, G2, A2, B2)
+      // Secuenciador de 32 pasos (132 BPM) estilo pista de carreras / Ralph el Demoledor
       var bassPattern = [
         82.41, 82.41, 164.81, 82.41, 82.41, 82.41, 164.81, 82.41,
         98.00, 98.00, 196.00, 98.00, 110.00, 110.00, 123.47, 110.00,
@@ -2064,28 +2023,23 @@
         if (!isMusicPlaying || !audioCtx) return;
         var now = audioCtx.currentTime;
         var step = currentStep % 32;
-        var sixteenthDur = (60 / 132) / 4; // ~113 ms por semicorchea
+        var sixteenthDur = (60 / 132) / 4;
 
-        // Batería electrónica enérgica (Kick en 0, 4, 8, 12 + síncopa)
         if (step % 4 === 0 || step === 14 || step === 30) {
           triggerKick(now);
         }
-        // Caja / Snare en tiempos 2 y 4 (pasos 4, 12, 20, 28)
         if (step % 8 === 4) {
           triggerSnare(now);
         }
-        // Hi-hats constantes con acento abierto en contratiempo
         if (step % 2 === 0) {
           triggerHiHat(now, step % 4 === 2);
         }
 
-        // Bajo pulsante de carreras
         var bassFreq = bassPattern[step];
         if (bassFreq > 0) {
           triggerDrivingBass(bassFreq, now, sixteenthDur * 0.9);
         }
 
-        // Melodía brillante de sintetizador
         var leadFreq = leadPattern[step];
         if (leadFreq > 0) {
           triggerSynthLead(leadFreq, now, sixteenthDur * 1.65);
@@ -2154,12 +2108,10 @@
         if (isTransitioning) return;
         isTransitioning = true;
 
-        // 1. Abrir la solapa del sobre en 3D
         if (envelopeBox) {
           envelopeBox.classList.add('open');
         }
 
-        // 2. Lanzar el auto de carreras y su sonido de motor acelerando
         setTimeout(function () {
           playRaceCarEngineSfx();
           if (raceTransition) {
@@ -2169,7 +2121,6 @@
           }
         }, 420);
 
-        // 3. Cambiar a la invitación principal mientras pasa el auto
         setTimeout(function () {
           if (envelopeScreen) {
             envelopeScreen.style.opacity = '0';
@@ -2188,7 +2139,6 @@
           }, 260);
         }, 880);
 
-        // 4. Ocultar el overlay de carreras e iniciar la pista musical en bucle
         setTimeout(function () {
           if (raceTransition) {
             raceTransition.classList.remove('active');
@@ -2337,14 +2287,14 @@
           rsvpMessagePreview.textContent = currentMessage;
         }
         var encodedMsg = encodeURIComponent(currentMessage);
-        var apiSendUrl = 'https://api.whatsapp.com/send?phone=' + whatsappPhone + '&text=' + encodedMsg;
         var waMeUrl = 'https://wa.me/' + whatsappPhone + '?text=' + encodedMsg;
+        var apiSendUrl = 'https://api.whatsapp.com/send?phone=' + whatsappPhone + '&text=' + encodedMsg;
 
         if (btnWhatsappMain) {
-          btnWhatsappMain.href = apiSendUrl;
+          btnWhatsappMain.href = waMeUrl;
         }
         if (btnWhatsappWame) {
-          btnWhatsappWame.href = waMeUrl;
+          btnWhatsappWame.href = apiSendUrl;
         }
       }
 
